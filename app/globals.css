@@ -1,9 +1,52 @@
 @import "tailwindcss";
 
-:root { color-scheme: dark; }
+:root {
+  color-scheme: light dark;
+  --bg: #f3efe5; --surface: #fdfaf4; --raised: #e8e2d5; --ink: #1b2017; --quill: #48533f; --mist: #646d5b;
+  --forest: #284f2e; --on-forest: #fdfaf4; --border: #cec8b8; --campo: #9a9c86; --mal: #a3301f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1209; --surface: #121a0f; --raised: #1f2a1b; --ink: #e8e5dc; --quill: #a8b89e; --mist: #93a28a;
+    --forest: #7dc280; --on-forest: #0c1209; --border: #2a3526; --campo: #566850; --mal: #f0907f;
+  }
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-quill: var(--quill);
+  --color-mist: var(--mist);
+  --color-forest: var(--forest);
+  --color-on-forest: var(--on-forest);
+  --color-line: var(--border);
+  --color-campo: var(--campo);
+  --color-mal: var(--mal);
+  --font-titulo: Georgia, "Times New Roman", serif;
+}
 
 body {
-  background: #09090b;
-  color: #fff;
-  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", sans-serif;
 }
+:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.5; }
+
+@layer components {
+  .campo { @apply w-full min-h-11 rounded-md border border-campo bg-surface px-3 py-2 text-base text-ink placeholder:text-mist; }
+  .btn { @apply min-h-11 rounded-md border border-campo px-4 py-2 font-semibold hover:bg-raised; }
+  .btn-principal { @apply min-h-11 rounded-md bg-forest px-4 py-2 font-semibold text-on-forest hover:opacity-90; }
+  .panel { @apply rounded-[10px] border border-line bg-surface p-5; }
+  .titulo { @apply font-titulo text-xl font-semibold; }
+}
+input[type="range"] { accent-color: var(--forest); width: 100%; height: 28px; }
+
+/* Marcas del mapa */
+.leaflet-container { font: inherit; z-index: 0; }
+.marca { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.5); color: #fff; font-size: 13px; font-weight: 700; }
+.marca-fuente { background: #1b2017; }
+.marca-receptor { background: #1d5fa8; }
+.marca-ejemplo { background: #6b5b3a; }

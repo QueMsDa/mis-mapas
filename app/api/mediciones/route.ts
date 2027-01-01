@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sql } from "@vercel/postgres";
 import { initDB } from "@/lib/db";
+import { autorizado } from "@/lib/clave";
 
 export async function GET(req: NextRequest) {
   try {
@@ -33,6 +34,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!autorizado(req)) return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   try {
     await initDB();
     const body = await req.json();
